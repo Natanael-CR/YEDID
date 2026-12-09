@@ -55,23 +55,133 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 3. Acordeones de preguntas frecuentes (dudas.html)
-  document.querySelectorAll(".faq-question").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = btn.closest(".faq-item");
-      if (item) item.classList.toggle("open");
-    });
-  });
+  // 3. Grupos de preguntas frecuentes (acordeón exclusivo de 2 niveles + búsqueda)
+  const faqGroups = Array.from(document.querySelectorAll("[data-faq-group]"));
+  const faqNoResults = document.getElementById("faqNoResults");
+  const faqSearchInput = document.getElementById("filterSearch");
 
-  // 4. Buscador y filtro por categoría (estudios.html, libros.html, dudas.html)
+  function setFaqItemOpen(item, open) {
+    item.classList.toggle("open", open);
+    const btn = item.querySelector(".faq-question");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  function setFaqGroupOpen(group, open, closeChildren = true) {
+    group.classList.toggle("open", open);
+    const headerBtn = group.querySelector(".faq-group-header");
+    if (headerBtn) headerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+    if (!open && closeChildren) {
+      group.querySelectorAll("[data-faq-item].open").forEach((item) => {
+        setFaqItemOpen(item, false);
+      });
+    }
+  }
+
+  if (faqGroups.length > 0) {
+    faqGroups.forEach((group) => {
+      const headerBtn = group.querySelector(".faq-group-header");
+      const items = Array.from(group.querySelectorAll("[data-faq-item]"));
+
+      if (headerBtn) {
+        headerBtn.addEventListener("click", () => {
+          const willOpen = !group.classList.contains("open");
+
+          // Al abrir un grupo, cierra los demás grupos y sus preguntas abiertas
+          faqGroups.forEach((otherGroup) => {
+            if (otherGroup !== group) {
+              setFaqGroupOpen(otherGroup, false, true);
+            }
+          });
+
+          setFaqGroupOpen(group, willOpen, !willOpen);
+        });
+      }
+
+      items.forEach((item) => {
+        const questionBtn = item.querySelector(".faq-question");
+        if (!questionBtn) return;
+
+        questionBtn.addEventListener("click", () => {
+          const willOpen = !item.classList.contains("open");
+
+          // Dentro del mismo grupo, cierra cualquier otra pregunta abierta
+          items.forEach((otherItem) => {
+            if (otherItem !== item) {
+              setFaqItemOpen(otherItem, false);
+            }
+          });
+
+          setFaqItemOpen(item, willOpen);
+        });
+      });
+    });
+
+    function filterFaqGroups() {
+      const query = faqSearchInput ? faqSearchInput.value.toLowerCase().trim() : "";
+      let totalVisibleItems = 0;
+
+      // Si no hay búsqueda, restaura todos los grupos/preguntas cerrados y visibles
+      if (!query) {
+        faqGroups.forEach((group) => {
+          group.style.display = "";
+          setFaqGroupOpen(group, false, true);
+          group.querySelectorAll("[data-faq-item]").forEach((item) => {
+            item.style.display = "";
+          });
+        });
+        if (faqNoResults) faqNoResults.style.display = "none";
+        return;
+      }
+
+      faqGroups.forEach((group) => {
+        const items = Array.from(group.querySelectorAll("[data-faq-item]"));
+        let matchingInGroup = 0;
+
+        items.forEach((item) => {
+          const text = item.textContent.toLowerCase();
+          const matches = text.includes(query);
+          item.style.display = matches ? "" : "none";
+          setFaqItemOpen(item, matches);
+          if (matches) {
+            matchingInGroup++;
+            totalVisibleItems++;
+          }
+        });
+
+        group.style.display = matchingInGroup > 0 ? "" : "none";
+        setFaqGroupOpen(group, matchingInGroup > 0, false);
+      });
+
+      if (faqNoResults) {
+        faqNoResults.style.display = totalVisibleItems === 0 ? "" : "none";
+      }
+    }
+
+    if (faqSearchInput) {
+      faqSearchInput.addEventListener("input", filterFaqGroups);
+    }
+  } else {
+    // Acordeón simple de respaldo si en alguna página se usan .faq-item sin grupos
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".faq-item");
+        if (item) item.classList.toggle("open");
+      });
+    });
+  }
+
+  // 4. Buscador y filtro por categoría (estudios.html, libros.html)
   const searchInput = document.getElementById("filterSearch");
   const categorySelect = document.getElementById("filterCategory");
+  const filterItems = Array.from(document.querySelectorAll("[data-filter-item]"));
 
   function applyFilters() {
+    if (filterItems.length === 0) return;
     const query = searchInput ? searchInput.value.toLowerCase().trim() : "";
     const category = categorySelect ? categorySelect.value : "all";
 
-    document.querySelectorAll("[data-filter-item]").forEach((el) => {
+    filterItems.forEach((el) => {
       const text = el.textContent.toLowerCase();
       const itemCat = el.getAttribute("data-category") || "";
       const matchesText = !query || text.includes(query);
@@ -80,8 +190,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  if (searchInput) searchInput.addEventListener("input", applyFilters);
-  if (categorySelect) categorySelect.addEventListener("change", applyFilters);
+  if (searchInput && filterItems.length > 0) searchInput.addEventListener("input", applyFilters);
+  if (categorySelect && filterItems.length > 0) categorySelect.addEventListener("change", applyFilters);
 
   // 5. Reseñas: promedio, organizador por fecha/calificación y paginación
   // CAMBIA ESTE NÚMERO si quieres mostrar más o menos reseñas por página (ej. 12 o 16)
@@ -135,13 +245,16 @@ document.addEventListener("DOMContentLoaded", () => {
         const origB = Number(b.dataset.originalOrder) || 0;
 
         if (mode === "oldest") {
-          return dateA - dateB || origA - origB;
+          return dateA - dateB || origB - origA;
         }
         if (mode === "rating-desc") {
-          return ratingB - ratingA || dateB - dateA || origA - origB;
+          return ratingB - ratingA || dateB - dateA || origB - origA;
         }
-        // Por defecto ("newest"): más recientes primero
-        return dateB - dateA || origA - origB;
+        if (mode === "rating-asc") {
+          return ratingA - ratingB || dateB - dateA || origB - origA;
+        }
+        // Por defecto ("newest"): más recientes primero; si empatan en fecha, gana la agregada más abajo en el HTML
+        return dateB - dateA || origB - origA;
       });
       return copy;
     }
