@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dudas y Respuestas — Yedid</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">YEDID</a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+      <nav>
+        <ul id="navMenu" class="nav-menu">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./nosotros.html">Sobre Yedid</a></li>
+          <li><a href="./libros.html">Libros</a></li>
+          <li><a href="./resenas.html">Reseñas</a></li>
+          <li><a class="active" href="./dudas.html">Dudas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" type="button">☀️ Claro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar" aria-label="Espacio lateral izquierdo">
+      <div class="ad-slot" data-empty="true" id="ad-left-dudas">
+        <span>Espacio lateral izquierdo</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <section class="card">
+        <h1>Preguntas y Respuestas</h1>
+        <p class="muted">
+          [Aquí redactarás la introducción a esta sección: cómo se responden las dudas a la luz de la Biblia y qué pueden consultar.]
+        </p>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label for="filterSearch">Buscar en preguntas frecuentes</label>
+          <input type="search" id="filterSearch" placeholder="Escribe una palabra clave para filtrar preguntas..." />
+        </div>
+
+        <div id="faqList">
+          <!-- Plantilla de Pregunta 1 -->
+          <div class="faq-item" data-filter-item>
+            <button class="faq-question" type="button">
+              <span>[Pregunta frecuente 1]</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>[Aquí escribirás la respuesta bíblica y explicación clara de la duda 1.]</p>
+            </div>
+          </div>
+
+          <!-- Plantilla de Pregunta 2 -->
+          <div class="faq-item" data-filter-item>
+            <button class="faq-question" type="button">
+              <span>[Pregunta frecuente 2]</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>[Aquí escribirás la respuesta bíblica y explicación clara de la duda 2.]</p>
+            </div>
+          </div>
+
+          <!-- Plantilla de Pregunta 3 -->
+          <div class="faq-item" data-filter-item>
+            <button class="faq-question" type="button">
+              <span>[Pregunta frecuente 3]</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">
+              <p>[Aquí escribirás la respuesta bíblica y explicación clara de la duda 3.]</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Envía tu duda o comentario</h2>
+        <p class="muted">
+          [Cuando conectes tu servicio de formularios, reemplaza TU_CODIGO_AQUI en el atributo action para recibir los mensajes en tu correo.]
+        </p>
+
+        <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST">
+          <div class="form-group">
+            <label for="nombre">Nombre o apodo (opcional)</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ej. Lector de Yedid" />
+          </div>
+
+          <div class="form-group">
+            <label for="correo">Correo electrónico (opcional, si deseas respuesta directa)</label>
+            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="categoria">Tema de tu consulta</label>
+            <select id="categoria" name="categoria">
+              <option value="Biblia">Estudio bíblico</option>
+              <option value="Profecias">Profecías</option>
+              <option value="Libros">Libros adventistas</option>
+              <option value="Resena">Compartir reseña</option>
+              <option value="Otra">Otra consulta</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Tu pregunta o mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe aquí tu duda con detalle..."></textarea>
+          </div>
+
+          <button class="btn-primary" type="submit">Enviar consulta</button>
+        </form>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-label="Espacio lateral derecho">
+      <div class="ad-slot" data-empty="true" id="ad-right-dudas">
+        <span>Espacio lateral derecho</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p><strong>Yedid</strong> — Estudios de la Palabra y Literatura Cristiana.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

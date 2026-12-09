@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Libros — YEDID</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">YEDID</a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
+      <nav>
+        <ul id="navMenu" class="nav-menu">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./nosotros.html">Sobre YEDID</a></li>
+          <li><a class="active" href="./libros.html">Libros</a></li>
+          <li><a href="./resenas.html">Reseñas</a></li>
+          <li><a href="./dudas.html">Dudas</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-icon" type="button">☀️ Claro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-shell">
+    <aside class="sidebar" aria-label="Espacio lateral izquierdo">
+      <div class="ad-slot" data-empty="true" id="ad-left-libros">
+        <span>Espacio lateral izquierdo</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- PRÓXIMA LECTURA -->
+      <section class="card">
+        <h1>Próxima Lectura YEDID</h1>
+        <p class="muted">
+          Lecturas seleccionadas para acercarnos a Jesús, fortalecer la fe y caminar juntos en el estudio de las Escrituras. Comenzamos el <strong>5 de enero</strong>.
+        </p>
+
+        <!-- LIBRO 1: EL CAMINO A CRISTO -->
+        <article class="book-showcase" data-filter-item data-category="devocional">
+          <div class="book-info">
+            <h2 class="book-title">El Camino a Cristo</h2>
+            <p class="book-author">Elena G. de White · Inicio: 5 de enero</p>
+            <div class="book-description">
+              <p>
+                Una obra clásica y cercana que muestra con claridad cómo conocer a Jesús, experimentar el perdón y construir una relación real y cotidiana con Dios.
+              </p>
+              <p>
+                Aborda temas esenciales como el arrepentimiento, la fe, la consagración, la oración y el gozo de caminar con Él día a día.
+              </p>
+            </div>
+          </div>
+
+          <div class="book-cover-wrap">
+            <img src="img-libros/el-camino-a-cristo.png" alt="Portada del libro El Camino a Cristo de Elena G. de White" class="book-cover" />
+          </div>
+        </article>
+      </section>
+
+      <!-- FUTURAS LECTURAS -->
+      <section class="card">
+        <h2>Futuras Lecturas YEDID</h2>
+        <p class="muted">
+          Próximos títulos que acompañarán nuestro camino en comunidad.
+        </p>
+
+        <div class="future-books-grid">
+          <!-- FUTURA LECTURA 1 -->
+          <article class="future-book-card" data-filter-item data-category="devocional">
+            <img src="img-libros/el-deseado-de-todas-las-gentes.jpg" alt="Portada de El Deseado de Todas las Gentes" class="future-book-cover" />
+            <div class="future-book-meta">
+              <h3 class="future-book-title">El Deseado de Todas las Gentes</h3>
+              <p class="future-book-author">Elena G. de White</p>
+            </div>
+          </article>
+
+          <!-- FUTURA LECTURA 2 -->
+          <article class="future-book-card" data-filter-item data-category="">
+            <img src="img-libros/el-conflicto-de-los-siglos.jpg" alt="Portada de El Conflicto de los Siglos" class="future-book-cover" />
+            <div class="future-book-meta">
+              <h3 class="future-book-title">El Conflicto de los Siglos</h3>
+              <p class="future-book-author">Elena G. de White</p>
+            </div>
+          </article>
+
+          <!-- FUTURA LECTURA 3 -->
+          <article class="future-book-card" data-filter-item data-category="">
+            <img src="img-libros/mensajes-para-los-jovenes.jpg" alt="Portada de Mensajes para los Jóvenes" class="future-book-cover" />
+            <div class="future-book-meta">
+              <h3 class="future-book-title">Mensajes para los Jóvenes</h3>
+              <p class="future-book-author">Elena G. de White</p>
+            </div>
+          </article>
+
+          <!-- FUTURA LECTURA 4 -->
+          <article class="future-book-card" data-filter-item data-category="">
+            <img src="img-libros/un-corazon-tranquilo.png" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <div class="future-book-meta">
+              <h3 class="future-book-title">Un Corazón Tranquilo</h3>
+              <p class="future-book-author">Dr. Carlos Fayard</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- LIBROS YA LEÍDOS -->
+      <section class="card">
+        <h2>Libros ya Leídos</h2>
+        <p class="muted">
+          Títulos ya concluidos en nuestro caminar en YEDID: es apenas el inicio de todo lo que iremos leyendo, compartiendo y terminando juntos paso a paso. Cada libro terminado marca una etapa de crecimiento y nos abre paso a muchas otras lecturas por recorrer. </p>
+
+       <div class="future-books-grid" style="grid-template-columns: repeat(auto-fill, minmax(210px, 240px));">
+  <article class="future-book-card" data-filter-item data-category="completado">
+    <img src="img-libros/la-santa-biblia.jpg" alt="Portada de La Santa Biblia" class="future-book-cover" />
+    <div class="future-book-meta">
+      <h3 class="future-book-title">La Santa Biblia</h3>
+      <p class="future-book-author">Año bíblico completado</p>
+    </div>
+  </article>
+</div>
+      </section>
+    </main>
+
+    <aside class="sidebar" aria-label="Espacio lateral derecho">
+      <div class="ad-slot" data-empty="true" id="ad-right-libros">
+        <span>Espacio lateral derecho</span>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <p><strong>YEDID</strong> — Estudios de la Palabra y Literatura Cristiana.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

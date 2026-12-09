@@ -1,0 +1,771 @@
+/* =========================================================
+   PALETA DE COLORES Y VARIABLES GENERALES (MODO OSCURO)
+   Cambia aquí fondos, textos, color de acento, bordes y ancho máximo
+   ========================================================= */
+:root {
+  --bg-page: #0F172A;              /* Fondo general de la página */
+  --bg-surface: #1E293B;           /* Fondo de tarjetas, cabecera y pie */
+  --bg-surface-alt: #162032;       /* Fondo interno de mini-tarjetas, inputs y botones */
+  --text-main: #E2E8F0;            /* Color principal de texto */
+  --text-muted: #94A3B8;           /* Color de texto secundario o descriptivo */
+  --accent: #60A5FA;               /* Color destacado (títulos, enlaces, botón principal) */
+  --accent-contrast: #0F172A;      /* Color del texto dentro de botones con color --accent */
+  --border-color: #334155;         /* Color general de bordes */
+  --ad-bg: rgba(30, 41, 59, 0.55); /* Fondo de espacios laterales */
+  --radius: 14px;                  /* Redondeo general de esquinas */
+  --max-width: 1560px;             /* Ancho máximo del contenedor principal */
+}
+
+/* =========================================================
+   PALETA DE COLORES PARA MODO CLARO (.light-mode)
+   Ajusta aquí cómo se ve la página al activar el tema claro
+   ========================================================= */
+body.light-mode {
+  --bg-page: #F4F1EA;
+  --bg-surface: #EAE5DC;
+  --bg-surface-alt: #E2DCD0;
+  --text-main: #1E293B;
+  --text-muted: #475569;
+  --accent: #1E3A8A;
+  --accent-contrast: #F4F1EA;
+  --border-color: #CFC7B8;
+  --ad-bg: rgba(226, 220, 208, 0.65);
+}
+
+/* Reinicio básico de márgenes, rellenos y cálculo de tamaño */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Desplazamiento suave al saltar a secciones con #id */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Tipografía y fondo base del cuerpo de la página */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65; /* Altura de línea / interlineado */
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Margen superior al navegar a una sección con ancla */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Enlaces: cambia subrayado o color aquí */
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================================
+   CABECERA SUPERIOR Y MENÚ DE NAVEGACIÓN
+   ========================================================= */
+.site-header {
+  background-color: var(--bg-surface);
+  border-bottom: 4px solid var(--border-color); /* Grosor y color de línea inferior */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transform: translateY(0);
+  transition: transform 0.25s ease;
+}
+
+/* Clase aplicada por JS al ocultar la cabecera al bajar */
+.site-header.header-hidden {
+  transform: translateY(-100%);
+}
+
+/* Centrado y separación interna de elementos de la cabecera */
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* Logo / nombre de marca en la cabecera */
+.brand {
+  font-size: 1.35rem; /* Tamaño del logo */
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.5px;
+}
+
+/* Lista horizontal de enlaces del menú */
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 1.1rem; /* Espacio entre enlaces del menú */
+}
+
+/* Enlaces individuales del menú y estado activo/hover */
+.nav-menu a {
+  color: var(--text-main);
+  font-weight: 500;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+}
+
+.nav-menu a.active,
+.nav-menu a:hover {
+  color: var(--accent);
+  background-color: var(--bg-surface-alt);
+  text-decoration: none;
+}
+
+/* Contenedor de botones a la derecha de la cabecera */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Botones secundarios y de menú */
+.btn-icon,
+.menu-toggle,
+.btn-primary {
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+  border: 2.5px solid var(--border-color); /* Grosor y borde de botones */
+  border-radius: 10px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  font-size: 0.92rem;
+  display: inline-block;
+}
+
+/* Botón principal destacado */
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+  border-width: 2.5px;
+  font-weight: 600;
+}
+
+.btn-primary:empty {
+  display: none;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+/* Oculto en escritorio; se activa en pantallas pequeñas */
+.menu-toggle {
+  display: none;
+}
+
+/* =========================================================
+   ESTRUCTURA PRINCIPAL Y TARJETAS
+   ========================================================= */
+/* Contenedor de columnas: "auto" ajusta laterales si están ocultos y ensancha el centro */
+.page-shell {
+  max-width: var(--max-width);
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1.5rem; /* Separación entre columnas */
+  align-items: start;
+}
+
+/* Columna central con separación vertical entre secciones */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Caja / tarjeta principal */
+.card {
+  background-color: var(--bg-surface);
+  border: 3px solid var(--border-color); /* Grosor y color del borde de la tarjeta */
+  border-radius: var(--radius);
+  padding: 1.5rem; /* Relleno interior de la tarjeta */
+}
+
+/* Títulos dentro de tarjetas */
+.card h1,
+.card h2,
+.card h3 {
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  position: relative;
+  padding-bottom: 0.45rem;
+}
+
+/* Barra decorativa larga debajo de h1, h2 y h3 cuando tienen contenido */
+.card h1:not(:empty)::after,
+.card h2:not(:empty)::after,
+.card h3:not(:empty)::after {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 4px;
+  background-color: var(--accent);
+  margin-top: 0.35rem;
+  border-radius: 999px;
+}
+
+/* Título con icono en mini-tarjetas: mantiene icono y texto alineados en fila */
+.social-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.35rem;
+}
+
+/* Desactiva ::after en mini-tarjetas para evitar que se desplace a la derecha */
+.mini-card h3::after {
+  display: none;
+}
+
+/* Barra corta debajo del título en mini-tarjetas (usa <span class="heading-bar"></span> tras </h3>) */
+.mini-card .heading-bar {
+  display: block;
+  width: 55px; /* Largo de la barra en mini-tarjetas */
+  height: 3px; /* Grosor de la barra en mini-tarjetas */
+  background-color: var(--accent);
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+/* Texto atenuado */
+.muted {
+  color: var(--text-muted);
+}
+
+/* Cuadrícula responsiva para mini-tarjetas */
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); /* Ancho mínimo de cada mini-tarjeta */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Mini-tarjeta individual */
+.mini-card {
+  background-color: var(--bg-surface-alt);
+  border: 2.5px solid var(--border-color); /* Grosor del borde de mini-tarjeta */
+  border-radius: 12px;
+  padding: 1.15rem;
+  min-height: 180px; /* Alto mínimo de cada mini-tarjeta */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+/* =========================================================
+   BARRAS LATERALES Y ESPACIOS DE ANUNCIOS
+   ========================================================= */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 4.75rem;
+}
+
+/* Caja de anuncio lateral: ajusta min-height o border para cambiar tamaño/borde */
+.ad-slot {
+  background-color: var(--ad-bg);
+  border: 3px dashed var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* Oculta espacios de anuncios marcados como vacíos */
+.ad-slot[data-empty="true"] {
+  display: none;
+}
+
+/* =========================================================
+   FORMULARIOS Y ACORDEÓN DE DUDAS
+   ========================================================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* Campos de texto, correo, búsqueda, select y textarea */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 2.5px solid var(--border-color); /* Grosor de borde en campos */
+  background-color: var(--bg-surface-alt);
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+/* Contenedor de cada pregunta frecuente */
+.faq-item {
+  border: 2.5px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-surface-alt);
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+}
+
+/* Botón que abre/cierra cada pregunta */
+.faq-question {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 1rem 1.15rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Respuesta oculta por defecto y visible al añadir .open a .faq-item */
+.faq-answer {
+  display: none;
+  padding: 0 1.15rem 1rem;
+  color: var(--text-muted);
+  border-top: 2px solid var(--border-color);
+  padding-top: 0.85rem;
+}
+
+.faq-item.open .faq-answer {
+  display: block;
+}
+
+/* =========================================================
+   PIE DE PÁGINA (FOOTER)
+   Modifica aquí separación superior, fondo, borde y texto
+   ========================================================= */
+.site-footer {
+  margin-top: 3rem;         /* Separación desde el contenido principal hacia abajo */
+  background-color: var(--bg-surface);
+  border-top: 4px solid var(--border-color); /* Grosor y color de la línea superior */
+  padding: 1.75rem 1.25rem; /* Relleno interno arriba/abajo y lados */
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;       /* Tamaño del texto del pie de página */
+}
+
+/* =========================================================
+   ADAPTABILIDAD A PANTALLAS MEDIANAS Y MÓVILES (RESPONSIVE)
+   ========================================================= */
+/* Tablets y pantallas menores a 1024px: pasa a 1 columna */
+@media (max-width: 1024px) {
+  .page-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .ad-slot {
+    flex: 1 1 240px;
+    min-height: 200px;
+  }
+}
+
+/* Teléfonos y pantallas menores a 768px: muestra botón menú y apila navegación */
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 0.75rem 1rem;
+    gap: 0.5rem;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+  }
+
+  .site-header nav {
+    width: 100%;
+    order: 3;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-top: 0.5rem;
+    margin-top: 0.4rem;
+    border-top: 2.5px solid var(--border-color);
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu a {
+    display: block;
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.92rem;
+  }
+}
+
+/* =========================================================
+   FICHA DESTACADA DE LIBROS (TEXTO IZQUIERDA + PORTADA DERECHA)
+   ========================================================= */
+.book-showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 320px); /* Texto ancho a la izquierda, portada grande a la derecha */
+  gap: 2.25rem;
+  align-items: center;
+  background-color: var(--bg-surface-alt);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-top: 1.5rem;
+}
+
+/* Columna de información del libro */
+.book-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+/* Título grande del libro (sin la barra ::after general de .card) */
+.book-info h2.book-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  line-height: 1.2;
+  color: var(--text-main);
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.book-info h2.book-title::after {
+  display: none;
+}
+
+/* Nombre del autor destacado en color acento */
+.book-author {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+/* Descripción sencilla del libro */
+.book-description {
+  color: var(--text-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Contenedor de la portada a la derecha */
+.book-cover-wrap {
+  position: relative;
+  justify-self: center;
+  width: 100%;
+  max-width: 300px;
+  padding-top: 14px; /* Espacio para las rayas decorativas superiores */
+}
+
+/* Rayas decorativas inclinadas arriba de la portada (estilo referencia) */
+.book-cover-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  width: 96px;
+  height: 14px;
+  background: repeating-linear-gradient(
+    55deg,
+    var(--accent) 0px,
+    var(--accent) 5px,
+    transparent 5px,
+    transparent 24px
+  );
+  border-radius: 2px;
+}
+
+/* Imagen grande de la portada */
+.book-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4; /* Proporción vertical clásica de libro */
+  object-fit: cover;
+  border-radius: 14px;
+  border: 3px solid var(--border-color);
+  background-color: var(--bg-surface);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+  display: block;
+}
+
+/* Adaptación para tablets y celulares */
+@media (max-width: 820px) {
+  .book-showcase {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
+    gap: 1.5rem;
+  }
+
+  /* En móvil pone la portada arriba del título */
+  .book-cover-wrap {
+    order: -1;
+    max-width: 240px;
+  }
+}
+
+/* =========================================================
+   FUTURAS LECTURAS (CUADRÍCULA DE PORTADAS + TÍTULO + AUTOR)
+   ========================================================= */
+.future-books-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.future-book-card {
+  background-color: var(--bg-surface-alt);
+  border: 2.5px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.future-book-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.future-book-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2.5px solid var(--border-color);
+  background-color: var(--bg-surface);
+  display: block;
+}
+
+.future-book-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Evita que la barra decorativa general aparezca aquí */
+.future-book-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  line-height: 1.3;
+}
+
+.future-book-title::after {
+  display: none;
+}
+
+.future-book-author {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* =========================================================
+   PÁGINA DE RESEÑAS (RESUMEN SUPERIOR + CUADRÍCULA COMPACTA)
+   ========================================================= */
+.reviews-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: var(--bg-surface-alt);
+  border: 2.5px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+
+.reviews-score-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reviews-score-number {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1;
+}
+
+.reviews-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  color: var(--accent);
+}
+
+.reviews-stars svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+/* Cuadrícula compacta: 4 por fila por defecto, 5 en pantallas muy amplias */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 1500px) {
+  .reviews-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1200px) {
+  .reviews-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tarjeta compacta y proporcionada */
+.review-card {
+  position: relative;
+  background-color: var(--bg-surface-alt);
+  border: 2px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2.5rem 0.95rem 1rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+/* Foto o avatar anónimo centrado arriba */
+.review-avatar-wrap {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2.5px solid var(--accent);
+  background-color: var(--bg-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.review-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.review-avatar-anon {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+
+/* Nombre del participante (sin barra decorativa ::after) */
+.review-name {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0.15rem 0 0;
+  padding: 0;
+}
+
+.review-name::after {
+  display: none;
+}
+
+.review-date {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.review-comment {
+  color: var(--text-main);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  margin-top: 0.2rem;
+}
