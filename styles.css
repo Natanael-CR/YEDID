@@ -769,3 +769,12 @@ textarea {
   line-height: 1.5;
   margin-top: 0.2rem;
 }
+
+/* Quitar líneas decorativas a la derecha en títulos de tarjetas y redes */
+.card .social-heading::after,
+.card .social-heading *::after,
+.mini-card h3::after,
+.mini-card .heading-bar {
+  content: none !important;
+  display: none !important;
+}
