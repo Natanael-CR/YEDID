@@ -5,11 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sobre YEDID — Qué es, Significado, Historia, Misión y Visión</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .yedid-logo-banner {
+      background: #09090b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .yedid-logo-banner img {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      object-fit: contain;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html">YEDID</a>
+      <a class="brand" href="./index.html" aria-label="YEDID — Grupo de Lectura">
+        <img src="img/logo-yedid.png" alt="YEDID — Grupo de Lectura" />
+      </a>
       <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
       <nav>
         <ul id="navMenu" class="nav-menu">
@@ -46,6 +68,10 @@
           <a class="btn-icon" href="#mision">Misión</a>
           <a class="btn-icon" href="#vision">Visión</a>
         </div>
+      </section>
+
+      <section class="yedid-logo-banner" aria-label="Logotipo de YEDID — Grupo de Lectura">
+        <img src="img/logo-yedid.png" alt="YEDID — Grupo de Lectura" />
       </section>
 
       <section id="que-es" class="card">
@@ -102,7 +128,7 @@
   </div>
 
   <footer class="site-footer">
-  <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
+      <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
   </footer>
 
   <script src="app.js"></script>

@@ -18,13 +18,34 @@
       flex-shrink: 0;
       color: var(--accent);
     }
+
+    .yedid-logo-banner {
+      background: #09090b;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    }
+
+    .yedid-logo-banner img {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      object-fit: contain;
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html">YEDID</a>
-      <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú">☰ Menú</button>
+      <a class="brand" href="./index.html" aria-label="YEDID — Grupo de Lectura">
+        <img src="img/logo-yedid.png" alt="YEDID — Grupo de Lectura" />
+      </a>
+      <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
       <nav>
         <ul id="navMenu" class="nav-menu">
           <li><a class="active" href="./index.html">Inicio</a></li>
@@ -48,6 +69,10 @@
     </aside>
 
     <main class="main-content">
+      <section class="yedid-logo-banner" aria-label="Logotipo de YEDID — Grupo de Lectura">
+        <img src="img/logo-yedid.png" alt="YEDID — Grupo de Lectura" />
+      </section>
+
       <section class="card">
         <blockquote style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-top: 0.5rem;">
           <p><em>"Ya no os llamaré siervos, porque el siervo no sabe lo que hace su señor; pero os he llamado amigos, porque todas las cosas que oí de mi Padre, os las he dado a conocer" <strong> — Juan 15:15 </strong></em></p>
@@ -125,7 +150,7 @@
   </div>
 
   <footer class="site-footer">
-     <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
+      <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
   </footer>
 
   <script src="app.js"></script>

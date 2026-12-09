@@ -7,14 +7,16 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
+ <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="./index.html">YEDID</a>
+      <a class="brand" href="./index.html" aria-label="YEDID — Grupo de Lectura">
+        <img src="img/logo-yedid.png" alt="YEDID — Grupo de Lectura" />
+      </a>
       <button id="menuToggle" class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰ Menú</button>
       <nav>
         <ul id="navMenu" class="nav-menu">
           <li><a href="./index.html">Inicio</a></li>
-          <li><a href="./nosotros.html">Sobre Yedid</a></li>
+          <li><a href="./nosotros.html">Sobre YEDID</a></li>
           <li><a href="./libros.html">Libros</a></li>
           <li><a href="./resenas.html">Reseñas</a></li>
           <li><a class="active" href="./dudas.html">Dudas</a></li>
@@ -513,8 +515,6 @@
            FIN FORMULARIO CONSULTA PRIVADA
            ========================================================= -->
 
-
-
       <!-- =========================================================
            INICIO BLOQUE DISQUS (ELIMINAR ESTE <section> SI SE QUITA)
            ========================================================= -->
@@ -558,7 +558,7 @@
   </div>
 
   <footer class="site-footer">
-    <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
+      <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
   </footer>
 
   <script src="app.js"></script>
