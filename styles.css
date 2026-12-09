@@ -1092,3 +1092,13 @@ body.light-mode .yedid-logo-banner {
   border-radius: 12px;
   padding: 0.75rem;
 }
+
+/* Hace que el aro dorado llene el círculo de 52px y tape el espacio blanco */
+.review-avatar-anon-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 50% !important;
+  transform: scale(1.30) !important;
+  transform-origin: center center !important;
+}
