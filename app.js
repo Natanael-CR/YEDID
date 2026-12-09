@@ -83,16 +83,30 @@ document.addEventListener("DOMContentLoaded", () => {
   if (searchInput) searchInput.addEventListener("input", applyFilters);
   if (categorySelect) categorySelect.addEventListener("change", applyFilters);
 
-  // 5. Cálculo automático de promedio de reseñas (5.0 por defecto hasta tener 2 o más)
-  const reviewCards = Array.from(document.querySelectorAll(".review-card[data-rating]"));
+  // 5. Reseñas: promedio, organizador por fecha/calificación y paginación
+  // CAMBIA ESTE NÚMERO si quieres mostrar más o menos reseñas por página (ej. 12 o 16)
+  const REVIEWS_PER_PAGE = 12;
+
+  const reviewsGrid = document.getElementById("reviewsGrid");
   const avgEl = document.getElementById("reviewsAverage");
   const countEl = document.getElementById("reviewsCount");
+  const sortSelect = document.getElementById("reviewsSort");
+  const paginationEl = document.getElementById("reviewsPagination");
 
-  if (avgEl && countEl) {
-    const ratings = reviewCards
-      .map((card) => Number(card.getAttribute("data-rating")))
-      .filter((num) => Number.isFinite(num) && num >= 1 && num <= 5);
+  if (reviewsGrid && avgEl && countEl) {
+    // Solo consideramos tarjetas que tengan calificación válida (evita contar tarjetas vacías)
+    const allCards = Array.from(reviewsGrid.querySelectorAll(".review-card")).filter((card) => {
+      const rating = Number(card.getAttribute("data-rating"));
+      return Number.isFinite(rating) && rating >= 1 && rating <= 5;
+    });
 
+    // Conservamos el orden original del HTML como desempate
+    allCards.forEach((card, index) => {
+      card.dataset.originalOrder = String(index);
+    });
+
+    // Cálculo del promedio y total de reseñas
+    const ratings = allCards.map((card) => Number(card.getAttribute("data-rating")));
     if (ratings.length < 2) {
       avgEl.textContent = "5.0";
       countEl.textContent = ratings.length === 1 ? "Basado en 1 reseña" : "";
@@ -101,5 +115,113 @@ document.addEventListener("DOMContentLoaded", () => {
       avgEl.textContent = (total / ratings.length).toFixed(1);
       countEl.textContent = `Basado en ${ratings.length} reseñas`;
     }
+
+    // Convierte la fecha del <time datetime="YYYY-MM-DD"> en número para ordenar fácil
+    function getCardDateValue(card) {
+      const timeEl = card.querySelector(".review-date");
+      const rawDate = (timeEl && timeEl.getAttribute("datetime")) || timeEl?.textContent?.trim() || "";
+      const timestamp = Date.parse(rawDate);
+      return Number.isNaN(timestamp) ? 0 : timestamp;
+    }
+
+    function getSortedCards(mode) {
+      const copy = [...allCards];
+      copy.sort((a, b) => {
+        const dateA = getCardDateValue(a);
+        const dateB = getCardDateValue(b);
+        const ratingA = Number(a.getAttribute("data-rating")) || 0;
+        const ratingB = Number(b.getAttribute("data-rating")) || 0;
+        const origA = Number(a.dataset.originalOrder) || 0;
+        const origB = Number(b.dataset.originalOrder) || 0;
+
+        if (mode === "oldest") {
+          return dateA - dateB || origA - origB;
+        }
+        if (mode === "rating-desc") {
+          return ratingB - ratingA || dateB - dateA || origA - origB;
+        }
+        // Por defecto ("newest"): más recientes primero
+        return dateB - dateA || origA - origB;
+      });
+      return copy;
+    }
+
+    let currentPage = 1;
+
+    function renderReviews(page = 1) {
+      const mode = sortSelect ? sortSelect.value : "newest";
+      const sortedCards = getSortedCards(mode);
+      const totalPages = Math.max(1, Math.ceil(sortedCards.length / REVIEWS_PER_PAGE));
+
+      currentPage = Math.min(Math.max(1, page), totalPages);
+      const startIndex = (currentPage - 1) * REVIEWS_PER_PAGE;
+      const endIndex = startIndex + REVIEWS_PER_PAGE;
+
+      // Reordena en el DOM y muestra solo las reseñas de la página actual
+      sortedCards.forEach((card, idx) => {
+        reviewsGrid.appendChild(card);
+        card.style.display = idx >= startIndex && idx < endIndex ? "" : "none";
+      });
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      if (!paginationEl) return;
+
+      // Si hay 12 reseñas o menos (1 sola página), oculta los botones de página
+      if (totalPages <= 1) {
+        paginationEl.innerHTML = "";
+        paginationEl.classList.remove("is-visible");
+        return;
+      }
+
+      paginationEl.classList.add("is-visible");
+      paginationEl.innerHTML = "";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "Anterior";
+      prevBtn.disabled = currentPage === 1;
+      prevBtn.addEventListener("click", () => {
+        renderReviews(currentPage - 1);
+        reviewsGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      paginationEl.appendChild(prevBtn);
+
+      for (let i = 1; i <= totalPages; i++) {
+        const numBtn = document.createElement("button");
+        numBtn.type = "button";
+        numBtn.className = `page-btn${i === currentPage ? " active" : ""}`;
+        numBtn.textContent = String(i);
+        numBtn.setAttribute("aria-label", `Ir a la página ${i}`);
+        if (i === currentPage) {
+          numBtn.setAttribute("aria-current", "page");
+        }
+        numBtn.addEventListener("click", () => {
+          renderReviews(i);
+          reviewsGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        paginationEl.appendChild(numBtn);
+      }
+
+      const nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "Siguiente";
+      nextBtn.disabled = currentPage === totalPages;
+      nextBtn.addEventListener("click", () => {
+        renderReviews(currentPage + 1);
+        reviewsGrid.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      paginationEl.appendChild(nextBtn);
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener("change", () => renderReviews(1));
+    }
+
+    renderReviews(1);
   }
 });
