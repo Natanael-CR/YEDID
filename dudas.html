@@ -302,42 +302,252 @@
         </p>
       </section>
 
-      <section class="card">
-        <h2>Envía tu duda o comentario</h2>
+      <!-- =========================================================
+           INICIO FORMULARIO CONSULTA PRIVADA
+           ========================================================= -->
+      <section class="card" id="consultaPrivadaSection">
+        <h2>Envía tus dudas o comentarios privados</h2>
         <p class="muted">
-          [Cuando conectes tu servicio de formularios, reemplaza TU_CODIGO_AQUI en el atributo action para recibir los mensajes en tu correo.]
+          Las consultas enviadas por este formulario son privadas y se atienden directamente con la administración de YEDID. Todos los campos son obligatorios.
         </p>
 
-        <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST">
+        <style>
+          #dudasForm .campo-error {
+            border-color: #c62828 !important;
+            box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.16);
+          }
+          #dudasForm .mensaje-error-campo {
+            display: none;
+            color: #c62828;
+            margin-top: 0.3rem;
+          }
+        </style>
+
+        <form id="dudasForm" action="https://formspree.io/f/mpprqlje" method="POST" novalidate>
           <div class="form-group">
-            <label for="nombre">Nombre o apodo (opcional)</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Ej. Lector de Yedid" />
+            <label for="nombre">Nombre o apodo</label>
+            <input type="text" id="nombre" name="nombre" minlength="3" maxlength="80" required placeholder="Ej. Lector de Yedid" />
+            <small class="muted mensaje-error-campo" id="nombreError"></small>
           </div>
 
           <div class="form-group">
-            <label for="correo">Correo electrónico (opcional, si deseas respuesta directa)</label>
-            <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" />
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required placeholder="correo@ejemplo.com" />
+            <small class="muted mensaje-error-campo" id="correoPrincipalError"></small>
+          </div>
+
+          <div class="form-group" id="confirmarCorreoGroup">
+            <label for="confirmarCorreo">Confirma tu correo electrónico</label>
+            <input type="email" id="confirmarCorreo" required placeholder="Repite tu correo para asegurarte de escribirlo bien" />
+            <small class="muted mensaje-error-campo" id="correoError"></small>
           </div>
 
           <div class="form-group">
             <label for="categoria">Tema de tu consulta</label>
-            <select id="categoria" name="categoria">
+            <select id="categoria" name="categoria" required>
+              <option value="" selected disabled>Selecciona un tema...</option>
               <option value="Biblia">Estudio bíblico</option>
               <option value="Profecias">Profecías</option>
               <option value="Libros">Libros adventistas</option>
               <option value="Resena">Compartir reseña</option>
               <option value="Otra">Otra consulta</option>
             </select>
+            <small class="muted mensaje-error-campo" id="categoriaError"></small>
           </div>
 
           <div class="form-group">
             <label for="mensaje">Tu pregunta o mensaje</label>
-            <textarea id="mensaje" name="mensaje" rows="5" required placeholder="Escribe aquí tu duda con detalle..."></textarea>
+            <textarea id="mensaje" name="mensaje" rows="5" minlength="20" maxlength="1500" required placeholder="Escribe aquí tu duda con detalle (entre 20 y 1500 caracteres)..."></textarea>
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-top: 0.35rem;">
+              <small class="muted mensaje-error-campo" id="mensajeError" style="margin-top: 0;"></small>
+              <small class="muted" id="mensajeContador" style="margin-left: auto;">0 / 1500 caracteres (mín. 20)</small>
+            </div>
           </div>
 
           <button class="btn-primary" type="submit">Enviar consulta</button>
         </form>
+
+        <script>
+          (function () {
+            const MIN_NOMBRE = 3;
+            const MIN_MENSAJE = 20;
+            const MAX_MENSAJE = 1500;
+            const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+            const form = document.getElementById("dudasForm");
+            const nombre = document.getElementById("nombre");
+            const correo = document.getElementById("correo");
+            const confirmarCorreo = document.getElementById("confirmarCorreo");
+            const categoria = document.getElementById("categoria");
+            const mensaje = document.getElementById("mensaje");
+
+            const nombreError = document.getElementById("nombreError");
+            const correoPrincipalError = document.getElementById("correoPrincipalError");
+            const correoError = document.getElementById("correoError");
+            const categoriaError = document.getElementById("categoriaError");
+            const mensajeError = document.getElementById("mensajeError");
+            const mensajeContador = document.getElementById("mensajeContador");
+
+            function setEstadoCampo(input, errorEl, textoError) {
+              if (textoError) {
+                input.classList.add("campo-error");
+                errorEl.textContent = textoError;
+                errorEl.style.display = "block";
+                return false;
+              }
+              input.classList.remove("campo-error");
+              errorEl.textContent = "";
+              errorEl.style.display = "none";
+              return true;
+            }
+
+            function validarNombre() {
+              const valor = nombre.value.trim();
+              if (!valor) {
+                return setEstadoCampo(nombre, nombreError, "Escribe tu nombre o apodo.");
+              }
+              if (valor.length < MIN_NOMBRE) {
+                return setEstadoCampo(nombre, nombreError, `El nombre o apodo debe tener al menos ${MIN_NOMBRE} caracteres.`);
+              }
+              return setEstadoCampo(nombre, nombreError, "");
+            }
+
+            function validarCorreoPrincipal() {
+              const valor = correo.value.trim();
+              if (!valor) {
+                return setEstadoCampo(correo, correoPrincipalError, "Escribe tu correo electrónico.");
+              }
+              if (!EMAIL_REGEX.test(valor)) {
+                return setEstadoCampo(correo, correoPrincipalError, "Ingresa un correo electrónico válido (ejemplo@correo.com).");
+              }
+              return setEstadoCampo(correo, correoPrincipalError, "");
+            }
+
+            function validarConfirmacionCorreo() {
+              const c1 = correo.value.trim().toLowerCase();
+              const c2 = confirmarCorreo.value.trim().toLowerCase();
+
+              if (!c2) {
+                return setEstadoCampo(confirmarCorreo, correoError, "Confirma tu correo electrónico.");
+              }
+              if (c1 !== c2) {
+                return setEstadoCampo(confirmarCorreo, correoError, "Los correos electrónicos no coinciden. Revísalo antes de enviar.");
+              }
+              return setEstadoCampo(confirmarCorreo, correoError, "");
+            }
+
+            function validarCategoria() {
+              if (!categoria.value) {
+                return setEstadoCampo(categoria, categoriaError, "Selecciona el tema de tu consulta.");
+              }
+              return setEstadoCampo(categoria, categoriaError, "");
+            }
+
+            function actualizarContador() {
+              const longitud = mensaje.value.length;
+              mensajeContador.textContent = `${longitud} / ${MAX_MENSAJE} caracteres (mín. ${MIN_MENSAJE})`;
+              mensajeContador.style.color = longitud > 0 && longitud < MIN_MENSAJE ? "#c62828" : "";
+            }
+
+            function validarMensaje() {
+              const limpio = mensaje.value.trim();
+              if (!limpio) {
+                return setEstadoCampo(mensaje, mensajeError, "Escribe tu pregunta o mensaje.");
+              }
+              if (limpio.length < MIN_MENSAJE) {
+                return setEstadoCampo(mensaje, mensajeError, `Escribe al menos ${MIN_MENSAJE} caracteres para dar contexto.`);
+              }
+              if (mensaje.value.length > MAX_MENSAJE) {
+                return setEstadoCampo(mensaje, mensajeError, `El mensaje no puede superar los ${MAX_MENSAJE} caracteres.`);
+              }
+              return setEstadoCampo(mensaje, mensajeError, "");
+            }
+
+            nombre.addEventListener("input", validarNombre);
+            nombre.addEventListener("blur", validarNombre);
+
+            correo.addEventListener("input", function () {
+              validarCorreoPrincipal();
+              if (confirmarCorreo.value.trim().length > 0) {
+                validarConfirmacionCorreo();
+              }
+            });
+            correo.addEventListener("blur", validarCorreoPrincipal);
+
+            confirmarCorreo.addEventListener("input", validarConfirmacionCorreo);
+            confirmarCorreo.addEventListener("blur", validarConfirmacionCorreo);
+
+            categoria.addEventListener("change", validarCategoria);
+            categoria.addEventListener("blur", validarCategoria);
+
+            mensaje.addEventListener("input", function () {
+              actualizarContador();
+              validarMensaje();
+            });
+            mensaje.addEventListener("blur", validarMensaje);
+
+            form.addEventListener("submit", function (e) {
+              const checks = [
+                { ok: validarNombre(), el: nombre },
+                { ok: validarCorreoPrincipal(), el: correo },
+                { ok: validarConfirmacionCorreo(), el: confirmarCorreo },
+                { ok: validarCategoria(), el: categoria },
+                { ok: validarMensaje(), el: mensaje }
+              ];
+
+              const primerError = checks.find(function (item) {
+                return !item.ok;
+              });
+
+              if (primerError) {
+                e.preventDefault();
+                primerError.el.focus();
+              }
+            });
+
+            actualizarContador();
+          })();
+        </script>
       </section>
+      <!-- =========================================================
+           FIN FORMULARIO CONSULTA PRIVADA
+           ========================================================= -->
+
+
+           
+      <!-- =========================================================
+           INICIO BLOQUE DISQUS (ELIMINAR ESTE <section> SI SE QUITA)
+           ========================================================= -->
+      <section class="card" id="disqusSection">
+        <h2>¿Tienes Dudas? Dejanos saber tus dudas</h2>
+        <p class="muted">
+          Comparte reflexiones o preguntas abiertas sobre los estudios y lecturas. Para consultas privadas, usa el formulario anterior.
+        </p>
+
+        <div id="disqus_thread"></div>
+        <script>
+          /**
+- RECOMMENDED CONFIGURATION VARIABLES: EDIT AND UNCOMMENT THE SECTION BELOW TO INSERT DYNAMIC VALUES FROM YOUR PLATFORM OR CMS.
+- LEARN WHY DEFINING THESE VARIABLES IS IMPORTANT: https://disqus.com/admin/universalcode/#configuration-variables
+           */
+          /*
+          var disqus_config = function () {
+            this.page.url = PAGE_URL;  // Replace PAGE_URL with your page's canonical URL variable
+            this.page.identifier = PAGE_IDENTIFIER; // Replace PAGE_IDENTIFIER with your page's unique identifier variable
+          };
+          */
+          (function() { // DON'T EDIT BELOW THIS LINE
+            var d = document, s = d.createElement('script');
+            s.src = 'https://grupoyedid.disqus.com/embed.js';
+            s.setAttribute('data-timestamp', +new Date());
+            (d.head || d.body).appendChild(s);
+          })();
+        </script>
+        <noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+      </section>
+      <!-- =========================================================
+           FIN BLOQUE DISQUS
+           ========================================================= -->
     </main>
 
     <aside class="sidebar" aria-label="Espacio lateral derecho">
@@ -352,5 +562,9 @@
   </footer>
 
   <script src="app.js"></script>
+
+  <!-- INICIO SCRIPT CONTADOR DISQUS (ELIMINAR SI SE QUITA DISQUS) -->
+  <script id="dsq-count-scr" src="//grupoyedid.disqus.com/count.js" async></script>
+  <!-- FIN SCRIPT CONTADOR DISQUS -->
 </body>
 </html>
