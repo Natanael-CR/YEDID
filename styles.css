@@ -15,7 +15,6 @@
   --max-width: 1560px;             /* Ancho máximo del contenedor principal */
 }
 
-/* Modo claro explícito (coincide con el modo día por defecto) */
 body.light-mode {
   --bg-page: #F4F1EA;
   --bg-surface: #EAE5DC;
@@ -30,7 +29,6 @@ body.light-mode {
 
 /* =========================================================
    PALETA DE COLORES PARA MODO NOCHE (.dark-mode)
-   Solo se activa cuando el usuario lo selecciona
    ========================================================= */
 body.dark-mode {
   --bg-page: #0F172A;
@@ -43,7 +41,6 @@ body.dark-mode {
   --border-color: #334155;
   --ad-bg: rgba(30, 41, 59, 0.55);
 }
-
 
 /* Reinicio básico de márgenes, rellenos y cálculo de tamaño */
 *,
