@@ -5,9 +5,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const navMenu = document.getElementById("navMenu");
   const header = document.querySelector(".site-header");
 
-  // 1. Modo oscuro por defecto (guarda la elección del usuario)
+ // 1. Modo día por defecto en todos los dispositivos (respeta la elección del usuario)
   const savedTheme = localStorage.getItem("yedid_theme");
-  if (savedTheme === "light") {
+  if (savedTheme !== "dark") {
     body.classList.add("light-mode");
   }
 

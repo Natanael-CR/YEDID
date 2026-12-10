@@ -1,25 +1,21 @@
 /* =========================================================
-   PALETA DE COLORES Y VARIABLES GENERALES (MODO OSCURO)
-   Cambia aquí fondos, textos, color de acento, bordes y ancho máximo
+   PALETA DE COLORES Y VARIABLES GENERALES (MODO DÍA POR DEFECTO)
    ========================================================= */
 :root {
-  --bg-page: #0F172A;              /* Fondo general de la página */
-  --bg-surface: #1E293B;           /* Fondo de tarjetas, cabecera y pie */
-  --bg-surface-alt: #162032;       /* Fondo interno de mini-tarjetas, inputs y botones */
-  --text-main: #E2E8F0;            /* Color principal de texto */
-  --text-muted: #94A3B8;           /* Color de texto secundario o descriptivo */
-  --accent: #60A5FA;               /* Color destacado (títulos, enlaces, botón principal) */
-  --accent-contrast: #0F172A;      /* Color del texto dentro de botones con color --accent */
-  --border-color: #334155;         /* Color general de bordes */
-  --ad-bg: rgba(30, 41, 59, 0.55); /* Fondo de espacios laterales */
+  --bg-page: #F4F1EA;              /* Fondo general de la página */
+  --bg-surface: #EAE5DC;           /* Fondo de tarjetas, cabecera y pie */
+  --bg-surface-alt: #E2DCD0;       /* Fondo interno de mini-tarjetas, inputs y botones */
+  --text-main: #1E293B;            /* Color principal de texto */
+  --text-muted: #475569;           /* Color de texto secundario o descriptivo */
+  --accent: #1E3A8A;               /* Color destacado (títulos, enlaces, botón principal) */
+  --accent-contrast: #F4F1EA;      /* Color del texto dentro de botones con color --accent */
+  --border-color: #CFC7B8;         /* Color general de bordes */
+  --ad-bg: rgba(226, 220, 208, 0.65); /* Fondo de espacios laterales */
   --radius: 14px;                  /* Redondeo general de esquinas */
   --max-width: 1560px;             /* Ancho máximo del contenedor principal */
 }
 
-/* =========================================================
-   PALETA DE COLORES PARA MODO CLARO (.light-mode)
-   Ajusta aquí cómo se ve la página al activar el tema claro
-   ========================================================= */
+/* Modo claro explícito (coincide con el modo día por defecto) */
 body.light-mode {
   --bg-page: #F4F1EA;
   --bg-surface: #EAE5DC;
@@ -31,6 +27,23 @@ body.light-mode {
   --border-color: #CFC7B8;
   --ad-bg: rgba(226, 220, 208, 0.65);
 }
+
+/* =========================================================
+   PALETA DE COLORES PARA MODO NOCHE (.dark-mode)
+   Solo se activa cuando el usuario lo selecciona
+   ========================================================= */
+body.dark-mode {
+  --bg-page: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-surface-alt: #162032;
+  --text-main: #E2E8F0;
+  --text-muted: #94A3B8;
+  --accent: #60A5FA;
+  --accent-contrast: #0F172A;
+  --border-color: #334155;
+  --ad-bg: rgba(30, 41, 59, 0.55);
+}
+
 
 /* Reinicio básico de márgenes, rellenos y cálculo de tamaño */
 *,
@@ -1103,7 +1116,7 @@ body.light-mode .yedid-logo-banner {
   transform-origin: center center !important;
 }
 
-/* Evita que las imágenes dentro de las tarjetas se desborden en celulares */
+/* Evita que las IMAGENES dentro de las TARJETAS se desborden en CELULARES */
 main img,
 section img,
 .card img {
