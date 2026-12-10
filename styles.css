@@ -1102,3 +1102,15 @@ body.light-mode .yedid-logo-banner {
   transform: scale(1.30) !important;
   transform-origin: center center !important;
 }
+
+/* Evita que las imágenes dentro de las tarjetas se desborden en celulares */
+main img,
+section img,
+.card img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
