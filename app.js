@@ -5,23 +5,26 @@ document.addEventListener("DOMContentLoaded", () => {
   const navMenu = document.getElementById("navMenu");
   const header = document.querySelector(".site-header");
 
- // 1. Modo día por defecto en todos los dispositivos (respeta la elección del usuario)
+  // 1. Modo día por defecto en todos los dispositivos (activa dark-mode solo si el usuario lo eligió)
   const savedTheme = localStorage.getItem("yedid_theme");
-  if (savedTheme !== "dark") {
-    body.classList.add("light-mode");
-  }
+  const isDarkInitial = savedTheme === "dark";
+  body.classList.toggle("dark-mode", isDarkInitial);
+  body.classList.toggle("light-mode", !isDarkInitial);
 
   function updateThemeLabel() {
     if (!themeBtn) return;
-    themeBtn.textContent = body.classList.contains("light-mode") ? "🌙 Oscuro" : "☀️ Claro";
+    const isDark = body.classList.contains("dark-mode");
+    themeBtn.textContent = isDark ? "☀️ Claro" : "🌙 Oscuro";
   }
 
   updateThemeLabel();
 
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      body.classList.toggle("light-mode");
-      localStorage.setItem("yedid_theme", body.classList.contains("light-mode") ? "light" : "dark");
+      const willBeDark = !body.classList.contains("dark-mode");
+      body.classList.toggle("dark-mode", willBeDark);
+      body.classList.toggle("light-mode", !willBeDark);
+      localStorage.setItem("yedid_theme", willBeDark ? "dark" : "light");
       updateThemeLabel();
     });
   }
