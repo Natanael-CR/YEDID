@@ -1125,7 +1125,8 @@ section img,
   box-sizing: border-box;
 }
 
-/* Evita que un solo libro en la última página se estire a todo el ancho */
-.future-books-grid {
+/* Mantiene un tamaño uniforme en cualquier página (2, 3, 4, 5...) aunque haya 1 solo libro */
+#futureBooksGrid.future-books-grid,
+#readBooksGrid.future-books-grid {
   grid-template-columns: repeat(auto-fill, minmax(210px, 250px));
 }
