@@ -71,7 +71,7 @@
           Próximos títulos que acompañarán nuestro camino en comunidad.
         </p>
 
-        <div class="future-books-grid">
+        <div id="futureBooksGrid" class="future-books-grid">
           <!-- FUTURA LECTURA 1 -->
           <article class="future-book-card" data-filter-item data-category="devocional">
             <img src="img-libros/el-deseado-de-todas-las-gentes.jpg" alt="Portada de El Deseado de Todas las Gentes" class="future-book-cover" />
@@ -110,7 +110,7 @@
 
           <!-- FUTURA LECTURA 5 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/esperanza-para-las-familias-de-hoy.jpg" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/esperanza-para-las-familias-de-hoy.jpg" alt="Portada de Esperanza para las Familias de Hoy" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">Esperanza para las Familias de Hoy</h3>
               <p class="future-book-author">Willie y Elaine Oliver</p>
@@ -119,7 +119,7 @@
 
           <!-- FUTURA LECTURA 6 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/palabra-de-vida-del-gran-maestro.png" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/palabra-de-vida-del-gran-maestro.png" alt="Portada de Palabras de Vida del Gran Maestro" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">Palabras de Vida del Gran Maestro</h3>
               <p class="future-book-author">Elena G. de White</p>
@@ -128,7 +128,7 @@
 
           <!-- FUTURA LECTURA 7 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/los-hechos-de-los-apostoles.jpg" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/los-hechos-de-los-apostoles.jpg" alt="Portada de Los Hechos de los Apóstoles" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">Los Hechos de los Apóstoles</h3>
               <p class="future-book-author">Elena G. de White</p>
@@ -137,7 +137,7 @@
 
           <!-- FUTURA LECTURA 8 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/el-poder-de-la-oracion-eficaz.jpg" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/el-poder-de-la-oracion-eficaz.jpg" alt="Portada de El Poder de la Oración Eficaz" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">El Poder de la Oración Eficaz</h3>
               <p class="future-book-author">Jansen y Gloria Trotman</p>
@@ -146,7 +146,7 @@
 
           <!-- FUTURA LECTURA 9 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/dilo-al-mundo.jpg" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/dilo-al-mundo.jpg" alt="Portada de Dilo al Mundo" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">Dilo al Mundo</h3>
               <p class="future-book-author">C. Mervyn Maxwell</p>
@@ -155,30 +155,35 @@
 
           <!-- FUTURA LECTURA 10 -->
           <article class="future-book-card" data-filter-item data-category="">
-            <img src="img-libros/patriarcas-y-profetas.jpg" alt="Portada de Un Corazón Tranquilo" class="future-book-cover" />
+            <img src="img-libros/patriarcas-y-profetas.jpg" alt="Portada de Patriarcas y Profetas" class="future-book-cover" />
             <div class="future-book-meta">
               <h3 class="future-book-title">Patriarcas y Profetas</h3>
               <p class="future-book-author">Elena G. de White</p>
             </div>
           </article>
         </div>
+
+        <nav id="futureBooksPagination" class="reviews-pagination" aria-label="Paginación de futuras lecturas"></nav>
       </section>
 
       <!-- LIBROS YA LEÍDOS -->
       <section class="card">
         <h2>Libros ya Leídos</h2>
         <p class="muted">
-          Títulos ya concluidos en nuestro caminar en YEDID: es apenas el inicio de todo lo que iremos leyendo, compartiendo y terminando juntos paso a paso. Cada libro terminado marca una etapa de crecimiento y nos abre paso a muchas otras lecturas por recorrer. </p>
+          Títulos ya concluidos en nuestro caminar en YEDID: es apenas el inicio de todo lo que iremos leyendo, compartiendo y terminando juntos paso a paso. Cada libro terminado marca una etapa de crecimiento y nos abre paso a muchas otras lecturas por recorrer.
+        </p>
 
-       <div class="future-books-grid" style="grid-template-columns: repeat(auto-fill, minmax(210px, 240px));">
-  <article class="future-book-card" data-filter-item data-category="completado">
-    <img src="img-libros/la-santa-biblia.jpg" alt="Portada de La Santa Biblia" class="future-book-cover" />
-    <div class="future-book-meta">
-      <h3 class="future-book-title">La Santa Biblia</h3>
-      <p class="future-book-author">Año bíblico completado</p>
-    </div>
-  </article>
-</div>
+        <div id="readBooksGrid" class="future-books-grid" style="grid-template-columns: repeat(auto-fill, minmax(210px, 240px));">
+          <article class="future-book-card" data-filter-item data-category="completado">
+            <img src="img-libros/la-santa-biblia.jpg" alt="Portada de La Santa Biblia" class="future-book-cover" />
+            <div class="future-book-meta">
+              <h3 class="future-book-title">La Santa Biblia</h3>
+              <p class="future-book-author">Año bíblico completado</p>
+            </div>
+          </article>
+        </div>
+
+        <nav id="readBooksPagination" class="reviews-pagination" aria-label="Paginación de libros ya leídos"></nav>
       </section>
     </main>
 
@@ -190,7 +195,7 @@
   </div>
 
   <footer class="site-footer">
-      <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
+    <p><strong>Yedid</strong> — Comunidad de lectura bíblica y literatura cristiana.</p>
   </footer>
 
   <script src="app.js"></script>
