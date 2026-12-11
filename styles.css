@@ -1124,3 +1124,8 @@ section img,
   margin-right: auto;
   box-sizing: border-box;
 }
+
+/* Evita que un solo libro en la última página se estire a todo el ancho */
+.future-books-grid {
+  grid-template-columns: repeat(auto-fill, minmax(210px, 250px));
+}
